@@ -9,17 +9,21 @@ Just git clone this repository. change directory to it. Make sure to have Docker
 Again change directory, now to MinervaEnv folder. Then, use ```docker-compose``` there:
 
 ```sh
+# have super user permission, all command lines below will assume
+# that you already are.
+sudo su
+
 # it may take a while, go get a coffe or something
 cd MinervaEnv/
-sudo docker-compose build
-sudo docker-compose up -d
+docker-compose build
+docker-compose up -d
 ```
 
 Put some data at MongoDB:
 
 ```sh
 # send .js content to a mongo service running in minervaenv_db_1 container
-sudo docker exec -i minervaenv_db_1 mongo < ../dev_db/standard_installation.js 
+docker exec -i minervaenv_db_1 mongo < ../dev_db/standard_installation.js 
 ```
 
 If everything went ok, both Flask and Mongo will be running in your machine.
@@ -27,17 +31,25 @@ Use ```ifconfig``` to find your docker IP and type it on a web browser, not forg
 
 This should do the trick. Use your browser now. It there's no port, don't assume it's 80, in this case Docker will redirect it to 3001. Read the docker-compose.yml for more technical info.
 
-## Maintaining
+## Backup
 
-Quick reference.
+### Creating
 
-To access dockerized terminals:
+To access dockerized Mongo and backup it:
 ```sh
-# python's
-sudo docker exec -it minervaenv_web_1 /bin/bash
-
-# or mongo's
-sudo docker exec -it minervaenv_db_1 /bin/bash
+docker exec -it minervaenv_db_1 /bin/bash
+mongodump
+tar -zcvf ./minerva.backup.tar.gz ./dump/
+rm -rf ./dump/
 ```
 
-Creating a Mongo backup:
+There will be a ```minerva.backup.tar.gz``` file there that can be sent to anywhere.
+
+### Recovering
+
+To access dockerized Mongo and recover its backup (generated like previously said):
+```sh
+docker exec -it minervaenv_db_1 /bin/bash
+tar -zxvf ./minerva.backup.tar.gz
+mongorestore
+```
