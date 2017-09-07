@@ -33,6 +33,8 @@ This should do the trick. Use your browser now. It there's no port, don't assume
 
 ## Backup
 
+Consider including backup date (YYMMDD) on their filenames for better version control.
+
 ### Creating
 
 To access dockerized Mongo and backup it:
