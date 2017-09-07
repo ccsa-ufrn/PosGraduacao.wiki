@@ -52,4 +52,5 @@ To access dockerized Mongo and recover its backup (generated like previously sai
 docker exec -it minervaenv_db_1 /bin/bash
 tar -zxvf ./minerva.backup.tar.gz
 mongorestore
+rm -rf ./dump/
 ```
